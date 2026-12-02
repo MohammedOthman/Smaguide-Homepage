@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><title>Smaguide</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061517"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#061517}body{font-family:Geist,'IBM Plex Sans Arabic','Noto Sans SC',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}*{box-sizing:border-box}a{color:inherit;text-decoration:none}a:hover{color:inherit}button{font-family:inherit}[dir=rtl] *,:lang(zh) *{letter-spacing:0!important}[dir=rtl] h1,[dir=rtl] h2{line-height:1.2!important}:lang(zh) h1,:lang(zh) h2{line-height:1.12!important}@keyframes smgTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style><template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#061517"></rect><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="700" font-size="42" fill="#7FE0C2">S</text></svg></template></helmet>
+<div id="top" dir="{{ dir }}" lang="{{ lang }}" style="background:#061517;color:#fff;overflow-x:hidden;min-height:100vh">
+
+<header data-m="stage" style="position:relative;overflow:hidden;background:radial-gradient(900px 600px at 78% 40%,rgba(47,181,138,.22),transparent 70%),radial-gradient(700px 500px at 10% 100%,rgba(23,73,77,.6),transparent 70%),#061517">
+<div data-m="drift" style="position:absolute;width:760px;height:760px;inset-inline-start:45%;top:0;border-radius:50%;background:radial-gradient(circle,rgba(127,224,194,.2),transparent 65%);pointer-events:none"></div>
+<nav style="position:relative;z-index:6;max-width:1488px;margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,5vw,64px)">
+<a href="#top" aria-label="Smaguide" style="display:block;flex:none"><img src="assets/smaguide-logo-white.png" alt="Smaguide" style="height:26px;width:auto;display:block"></a>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:32px;font-size:14px;color:#A9BDBB"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><a href="{{ n.href }}" style="transition:color .3s" style-hover="color:#fff">{{ n.label }}</a></sc-for></div></sc-if>
+<div style="display:flex;gap:14px;align-items:center;font-size:14px">
+<div role="group" aria-label="Language" style="display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07)"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button onClick="{{ l.select }}" aria-pressed="{{ l.on }}" style="border:0;cursor:pointer;min-width:38px;height:32px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;transition:background .3s,color .3s;background:{{ l.bg }};color:{{ l.fg }}">{{ l.label }}</button></sc-for></div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><a href="#login" style="color:#A9BDBB;transition:color .3s" style-hover="color:#fff">{{ t.login }}</a><a href="#start" style="background:#fff;color:#061517;padding:10px 18px;border-radius:999px;font-weight:500;transition:transform .4s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)">{{ t.start }}</a></sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menuOpen }}" style="width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px"><span style="width:18px;height:2px;border-radius:2px;background:#fff;display:block"></span><span style="width:18px;height:2px;border-radius:2px;background:#fff;display:block"></span></button></sc-if>
+</div>
+</nav>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:relative;z-index:6;padding:4px clamp(20px,5vw,64px) 28px;display:flex;flex-direction:column;font-size:20px;font-weight:500">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><a href="{{ n.href }}" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)">{{ n.label }}</a></sc-for>
+<a href="#login" onClick="{{ closeMenu }}" style="padding:14px 0;color:#A9BDBB">{{ t.login }}</a>
+<a href="#start" onClick="{{ closeMenu }}" style="margin-top:8px;text-align:center;background:#7FE0C2;color:#061517;padding:15px;border-radius:999px;font-size:17px">{{ t.start }}</a>
+</div>
+</sc-if>
+
+<div style="position:relative;z-index:3;max-width:1488px;margin:0 auto;padding:clamp(28px,6vw,90px) clamp(20px,5vw,64px) clamp(48px,7vw,96px);display:flex;flex-wrap:wrap;align-items:center;gap:40px">
+<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);position:relative;z-index:4">
+<div data-m="rise" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:500;color:#7FE0C2"><span style="padding:5px 11px;border-radius:999px;border:1px solid rgba(127,224,194,.35)">{{ t.badge }}</span>{{ t.badgeText }}</div>
+<h1 style="margin:0;font-size:clamp(50px,8.2vw,118px);font-weight:600;line-height:.92;letter-spacing:-.055em;text-wrap:balance"><span style="display:block;overflow:hidden;padding:.06em 0 .16em;margin:-.06em 0 -.16em"><span data-m="line" data-d="150" style="display:block">{{ t.h1a }}</span></span><span style="display:block;overflow:hidden;padding:.06em 0 .16em;margin:-.06em 0 -.16em"><span data-m="line" data-d="280" style="display:block">{{ t.h1b }}</span></span><span style="display:block;overflow:hidden;padding:.06em 0 .16em;margin:-.06em 0 -.16em"><span data-m="line" data-d="410" style="display:block;color:#7FE0C2">{{ t.h1c }}</span></span></h1>
+<p data-m="rise" data-d="650" style="margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#A9BDBB;max-width:520px;text-wrap:pretty">{{ t.sub }}</p>
+<div data-m="rise" data-d="800" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<a href="#start" style="background:#7FE0C2;color:#061517;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500;transition:transform .4s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)">{{ t.start }}</a>
+<a href="#demo" style="background:rgba(255,255,255,.08);color:#fff;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s" style-hover="transform:scale(1.05);background:rgba(255,255,255,.14)">{{ t.demo }}</a>
+</div>
+<div data-m="rise" data-d="900" style="font-size:13px;color:#7A9593">{{ t.note }}</div>
+</div>
+
+<div aria-hidden="true" style="flex:1 1 520px;min-width:0;position:relative;height:{{ vizH }}">
+<div style="position:absolute;top:0;inset-inline-start:0;width:900px;height:640px;transform-origin:{{ vizOrigin }};scale:{{ vizScale }}">
+<div data-m="zoom tilt" data-d="350" style="position:absolute;inset-inline-start:60px;top:40px;width:860px;height:540px;transform:{{ tiltBase }};transform-origin:{{ tiltOrigin }};transition:transform 1s cubic-bezier(.16,1,.3,1);border-radius:20px;background:#0F2D30;box-shadow:0 60px 120px -30px rgba(0,0,0,.8),0 0 0 1px rgba(127,224,194,.15);overflow:hidden;display:grid;grid-template-columns:170px 1fr">
+<div style="background:#0A2224;padding:20px 14px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#8FA9A6"><div style="color:#fff;font-weight:600;padding:0 8px 14px">Noura Perfumes</div><sc-for list="{{ t.side }}" as="s" hint-placeholder-count="5"><div style="padding:8px;border-radius:7px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</div></sc-for></div>
+<div style="padding:22px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:12px">
+<div style="grid-column:span 3;font-size:22px;font-weight:600">{{ t.dGreet }}</div>
+<div style="grid-column:span 2;background:#133538;border-radius:14px;padding:16px"><div style="font-size:11px;color:#8FA9A6">{{ t.dRev }}</div><div data-m="count" data-d="900" style="font-size:34px;font-weight:600;letter-spacing:-.03em" dir="ltr">42,180 SAR</div><svg viewBox="0 0 400 80" style="width:100%;height:80px;display:block"><path data-m="draw" data-d="900" d="M0 70 L50 60 L100 64 L150 44 L200 50 L250 30 L300 34 L350 14 L400 8" fill="none" stroke="#7FE0C2" stroke-width="2.5"></path></svg></div>
+<div style="background:#133538;border-radius:14px;padding:16px"><div style="font-size:11px;color:#8FA9A6">{{ t.dAi }}</div><div data-m="count" data-d="1000" style="font-size:34px;font-weight:600">92%</div></div>
+<div style="background:#133538;border-radius:14px;padding:16px"><div style="font-size:11px;color:#8FA9A6">{{ t.dPosts }}</div><div data-m="count" data-d="1100" style="font-size:34px;font-weight:600">18</div></div>
+<div style="background:#133538;border-radius:14px;padding:16px"><div style="font-size:11px;color:#8FA9A6">{{ t.dRoas }}</div><div data-m="count" data-d="1100" style="font-size:34px;font-weight:600">4.8×</div></div>
+<div style="background:#133538;border-radius:14px;padding:16px"><div style="font-size:11px;color:#8FA9A6">{{ t.dBook }}</div><div data-m="count" data-d="1100" style="font-size:34px;font-weight:600">27</div></div>
+</div>
+</div>
+<div data-m="zoom float" data-d="1200" data-amp="16" data-dur="6400" data-depth="-34" style="position:absolute;inset-inline-start:470px;top:0;z-index:5;background:#7FE0C2;color:#061517;border-radius:18px;padding:16px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);rotate:4deg"><div style="font-size:11px;font-weight:500;letter-spacing:.04em">{{ t.fRoas }}</div><div style="font-size:44px;line-height:1;font-weight:600;letter-spacing:-.04em" dir="ltr"><span data-m="count" data-d="1300">4.8×</span> <span style="font-size:15px;letter-spacing:0">ROAS</span></div></div>
+<div data-m="zoom float" data-d="1500" data-amp="9" data-dur="4600" data-depth="-20" style="position:absolute;inset-inline-start:330px;top:300px;z-index:5;background:#fff;color:#0B1F21;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:500;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);display:flex;gap:8px;align-items:center;white-space:nowrap"><span data-m="pulse" style="width:8px;height:8px;border-radius:50%;background:#E8875F"></span>{{ t.fComments }}</div>
+<div data-m="zoom float" data-d="1350" data-amp="14" data-dur="7200" data-depth="40" style="position:absolute;inset-inline-start:520px;top:370px;z-index:5;width:180px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);rotate:-6deg"><div style="height:200px;background:linear-gradient(180deg,#C9A27A,#8A6A2F);display:flex;align-items:flex-end;padding:10px"><span style="font-size:10px;font-family:ui-monospace,monospace;color:#fff">{{ t.fImg }}</span></div><div style="padding:9px 12px;font-size:12px;font-weight:500;color:#0B1F21">{{ t.fTiktok }}</div></div>
+<div data-m="zoom float" data-d="1050" data-amp="12" data-dur="5200" data-depth="26" style="position:absolute;inset-inline-start:-30px;top:450px;z-index:5;width:290px;background:#fff;color:#0B1F21;border-radius:18px;padding:14px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;rotate:-3deg"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:500;color:#1D7A5A"><span>{{ t.fWa }}</span><span style="color:#9AA5A5">02:14</span></div><div dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:14px;line-height:1.45;background:#F1F6F4;padding:9px 12px;border-radius:12px">تم الحجز ✓ الليلة 9:30 لأربعة أشخاص</div></div>
+</div>
+</div>
+</div>
+
+<div dir="ltr" aria-hidden="true" style="position:relative;z-index:5;height:60px;border-top:1px solid rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:center;background:rgba(6,21,23,.7);backdrop-filter:blur(10px)">{{ ticker }}</div>
+</header>
+
+<main>
+<section id="day" style="background:#F6F3EC;color:#0B1F21;padding:clamp(80px,10vw,140px) 0">
+<div style="max-width:1488px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<h2 data-m="rise" style="margin:0;font-size:clamp(46px,6vw,84px);font-weight:600;line-height:.95;letter-spacing:-.05em">{{ t.dayA }}<br>{{ t.dayB }}</h2>
+<p data-m="rise" data-d="150" style="margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#4A5A5B;max-width:420px">{{ t.daySub }}</p>
+</div>
+<div data-stagger="children" style="max-width:1488px;margin:clamp(32px,4vw,52px) auto 0;padding:16px clamp(20px,5vw,64px) 20px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
+<sc-for list="{{ dayStory }}" as="s" hint-placeholder-count="5"><article style-hover="transform:translateY(-12px) rotate(-1deg)" style="transition:transform .5s cubic-bezier(.16,1,.3,1);flex:1 0 248px;min-height:clamp(400px,34vw,480px);scroll-snap-align:start;border-radius:30px;padding:28px;display:flex;flex-direction:column;gap:14px;background:{{ s.bg }};color:{{ s.fg }}">
+<div dir="ltr" style="font-size:clamp(46px,4.4vw,64px);font-weight:600;line-height:1;letter-spacing:-.05em;text-align:start">{{ s.time }}</div>
+<div style="font-size:13px;font-weight:500;opacity:.7;letter-spacing:.04em;text-transform:uppercase">{{ s.tool }}</div>
+<div style="font-size:clamp(22px,1.9vw,26px);font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:pretty">{{ s.title }}</div>
+<div style="margin-top:auto;background:{{ s.chipBg }};border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.45">{{ s.detail }}</div>
+</article></sc-for>
+</div>
+</section>
+
+<section style="overflow:hidden;padding:clamp(80px,10vw,150px) clamp(20px,5vw,64px);background:radial-gradient(600px 400px at 30% 50%,rgba(47,181,138,.18),transparent 70%),#061517">
+<div style="max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,5vw,64px)">
+<div data-m="orbit" style="flex:1 1 380px;max-width:520px;aspect-ratio:1;position:relative;margin:0 auto">
+<div style="position:absolute;inset:11%;border-radius:50%;border:1px dashed rgba(127,224,194,.25)"></div>
+<div style="position:absolute;inset:29%;border-radius:50%;border:1px solid rgba(127,224,194,.15)"></div>
+<div data-m="counter pulse" data-amp=".06" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9FF0D6,#17494D);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 120px rgba(127,224,194,.35);color:#061517;text-align:center"><span data-m="count" style="font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.03em">12K</span><span style="font-size:12px;font-weight:500">{{ t.orbitCenter }}</span></div>
+<sc-for list="{{ orbit }}" as="o" hint-placeholder-count="5"><div data-m="counter" style="position:absolute;left:{{ o.x }};top:{{ o.y }};transform:translate(-50%,-50%);background:#0F2D30;border:1px solid rgba(127,224,194,.25);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:120px;text-align:center"><span style="font-size:14px;font-weight:600">{{ o.name }}</span><span style="font-size:12px;color:#8FA9A6">{{ o.use }}</span></div></sc-for>
+</div>
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<div data-m="rise" style="font-size:17px;font-weight:500;color:#7FE0C2">{{ t.orbitEyebrow }}</div>
+<h2 data-m="rise" data-d="100" style="margin:0;font-size:clamp(46px,5.6vw,76px);font-weight:600;line-height:.98;letter-spacing:-.045em">{{ t.orbitA }}<br>{{ t.orbitB }}</h2>
+<p data-m="rise" data-d="200" style="margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#A9BDBB;max-width:480px">{{ t.orbitSub }}</p>
+</div>
+</div>
+</section>
+
+<section style="background:#fff;color:#0B1F21;padding:clamp(80px,10vw,140px) clamp(20px,5vw,64px)">
+<div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,4vw,52px)">
+<h2 data-m="rise" style="margin:0;font-size:clamp(42px,5vw,68px);font-weight:600;line-height:1;letter-spacing:-.045em;max-width:760px">{{ t.pillarsTitle }}</h2>
+<div data-stagger="children" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+<sc-for list="{{ pillars }}" as="p" hint-placeholder-count="4"><article id="{{ p.id }}" style-hover="transform:translateY(-8px)" style="transition:transform .5s cubic-bezier(.16,1,.3,1);scroll-margin-top:24px;background:#F6F3EC;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:300px">
+<div style="width:44px;height:44px;border-radius:14px;background:{{ p.color }}"></div>
+<div style="font-size:14px;font-weight:500;color:#17494D;margin-top:auto">{{ p.tool }}</div>
+<div style="font-size:clamp(24px,2vw,28px);font-weight:600;line-height:1.15;letter-spacing:-.02em;text-wrap:balance">{{ p.title }}</div>
+<div style="font-size:15px;line-height:1.5;color:#4A5A5B">{{ p.desc }}</div>
+</article></sc-for>
+</div>
+<div data-m="rise" style="display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:15px;font-weight:500;color:#8A9595;padding-top:12px"><span style="font-weight:400">{{ t.connects }}</span><span>WhatsApp</span><span>Instagram</span><span>TikTok</span><span>Snapchat</span><span>YouTube</span><span>Messenger</span><span>X</span></div>
+</div>
+</section>
+
+<section style="background:#7FE0C2;color:#061517;padding:clamp(80px,10vw,150px) clamp(20px,5vw,64px);display:flex;flex-direction:column;gap:clamp(20px,2.5vw,30px);align-items:center;text-align:center;overflow:hidden">
+<div data-m="rise" dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:clamp(48px,10.5vw,150px);font-weight:600;line-height:1.15">كلّم عملاءك بلغتهم.</div>
+<div data-m="rise" data-d="200" style="font-size:clamp(22px,3vw,40px);font-weight:600;line-height:1.15;letter-spacing:-.03em;max-width:900px;text-wrap:balance">{{ t.langSub }}</div>
+<div data-m="cycle rise" data-d="350" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px"><span style="padding:10px 18px;border-radius:999px;background:#061517;color:#7FE0C2;font-size:15px;font-weight:500">العربية</span><span style="padding:10px 18px;border-radius:999px;background:rgba(6,21,23,.1);font-size:15px;font-weight:500">English</span><span style="padding:10px 18px;border-radius:999px;background:rgba(6,21,23,.1);font-size:15px;font-weight:500">中文</span></div>
+</section>
+
+<section id="start" style="padding:clamp(90px,11vw,150px) clamp(20px,5vw,64px);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;background:radial-gradient(800px 500px at 50% 100%,rgba(47,181,138,.25),transparent 70%),#061517">
+<h2 data-m="rise" style="margin:0;font-size:clamp(52px,8vw,110px);font-weight:600;line-height:.92;letter-spacing:-.055em">{{ t.ctaA }}<br><span style="color:#7FE0C2">{{ t.ctaB }}</span></h2>
+<p data-m="rise" data-d="150" style="margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:#A9BDBB">{{ t.ctaSub }}</p>
+<div data-m="rise" data-d="250" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a href="#signup" style="background:#7FE0C2;color:#061517;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500;transition:transform .4s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)">{{ t.start }}</a><a href="#pricing" style="background:rgba(255,255,255,.08);color:#fff;padding:16px 30px;border-radius:999px;font-size:17px;font-weight:500;transition:transform .4s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)">{{ t.pricing }}</a></div>
+</section>
+</main>
+
+<footer style="background:#04100F;color:#8FA9A6;padding:clamp(48px,6vw,72px) clamp(20px,5vw,64px) 36px;font-size:14px;line-height:1.7">
+<div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:14px;grid-column:span 1;min-width:0"><img src="assets/smaguide-logo-white.png" alt="Smaguide" style="height:24px;width:auto;display:block;align-self:flex-start"><span style="max-width:320px">{{ t.fTag }}</span></div>
+<div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:500;margin-bottom:6px">{{ t.fProduct }}</span><sc-for list="{{ nav }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" style="transition:color .3s" style-hover="color:#fff">{{ n.label }}</a></sc-for></div>
+<div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:500;margin-bottom:6px">{{ t.fCompany }}</span><a href="#privacy" style="transition:color .3s" style-hover="color:#fff">{{ t.fPrivacy }}</a><a href="#terms" style="transition:color .3s" style-hover="color:#fff">{{ t.fTerms }}</a></div>
+<div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:500;margin-bottom:6px">{{ t.fContact }}</span><a href="#whatsapp" dir="ltr" style="text-align:start">+966 556 765 594</a><a href="#email">support@smaguide.ai</a><span>{{ t.fAddr }}</span></div>
+</div>
+<div style="max-width:1360px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:#6B8583"><span>{{ t.fLegal }}</span><span>{{ t.fCopy }}</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const DICT = {
+  en: {
+    nav: ['Content', 'Inbox', 'Ads', 'AI Agents', 'Pricing'], login: 'Log in', start: 'Start free', demo: 'Book a demo', pricing: 'See pricing',
+    badge: 'New', badgeText: 'AI agents now book appointments',
+    h1a: 'Run the', h1b: 'whole show.', h1c: 'From one screen.',
+    sub: 'Posts, chats, comments, ads and AI agents, working as one team while you run the business.',
+    note: 'Free plan · No card required',
+    side: ['Today', 'Inbox', 'Content', 'Ads', 'Agents'], dGreet: 'Good morning, Noura.', dRev: 'Revenue from chats · 7 days', dAi: 'Chats answered by AI', dPosts: 'Posts this week', dRoas: 'ROAS', dBook: 'Bookings',
+    fRoas: 'SNAPCHAT · RAMADAN OUD', fComments: '214 comments answered today', fImg: 'Post image · 9:16', fTiktok: 'TikTok · Scheduled 7 PM', fWa: 'WHATSAPP · AI AGENT',
+    ticker: ['Sara booked a table · 02:14', 'Ramadan Oud ROAS 4.8×', '214 comments answered', 'New lead from TikTok', '18 posts scheduled', 'Order 3,420 SAR via WhatsApp', '12 abusive comments hidden'],
+    dayA: 'A day with', dayB: 'Smaguide.', daySub: "You run the shop. Smaguide runs the channels. Here's Tuesday.",
+    day: [
+      ['Content', 'Three posts went live across five channels.', 'Scheduled Sunday in 12 minutes with AI drafts.'],
+      ['Comments', 'A complaint on TikTok got a calm reply in 40 seconds.', 'Abusive replies under it were hidden automatically.'],
+      ['Ads', 'Budget moved to the ad that was actually selling.', 'Snapchat ROAS 4.8× vs TikTok 2.1×. You approved in one tap.'],
+      ['Inbox', 'A WhatsApp lead became a 420 SAR order.', 'The agent sent the link. The CRM tagged her "Customer".'],
+      ['AI Agent', 'A table for four, booked while you slept.', 'Confirmed in Arabic, added to your calendar.'],
+    ],
+    orbitEyebrow: 'One AI, everywhere', orbitA: 'One brain.', orbitB: 'Five jobs.', orbitCenter: 'AI messages',
+    orbitSub: 'A single AI credit pool writes posts, answers chats and comments, summarizes customers and recommends ad budgets. No separate add-ons.',
+    orbit: [['Content', 'Writes posts'], ['Inbox', 'Answers chats'], ['Comments', 'Replies & hides'], ['CRM', 'Summarizes leads'], ['Ads', 'Suggests budgets']],
+    pillarsTitle: 'Four tools. One login.',
+    pillars: [
+      ['Content', 'Create once. Show up everywhere.', 'Create, schedule and publish across all your channels from one place.'],
+      ['Inbox', 'Every conversation. One place.', 'WhatsApp, Messenger and TikTok in one inbox, with every lead tracked.'],
+      ['Ads', 'Spend smarter. Grow with clarity.', 'Build, review and launch Snapchat and TikTok campaigns, and see what works.'],
+      ['AI Agents', 'Answers at 2 a.m.', 'Agents for sales, bookings and support, trained on your business.'],
+    ],
+    connects: 'Connects with',
+    langSub: 'Speak to every customer in their language.',
+    ctaA: 'Your team just', ctaB: 'got bigger.', ctaSub: 'Free forever plan. Set up in five minutes.',
+    fTag: 'A marketing and management platform that helps businesses organize content, customers and campaigns from one place.',
+    fProduct: 'Product', fCompany: 'Company', fContact: 'Contact', fPrivacy: 'Privacy Policy', fTerms: 'Terms of Use',
+    fAddr: 'Anas Bin Malik, Riyadh, Saudi Arabia', fLegal: 'CR 7034598024 · VAT 313059322400003', fCopy: '© 2026 Smaguide',
+  },
+  ar: {
+    nav: ['المحتوى', 'المحادثات', 'الإعلانات', 'الوكلاء الأذكياء', 'الأسعار'], login: 'تسجيل الدخول', start: 'ابدأ مجانًا', demo: 'احجز عرضًا', pricing: 'اطّلع على الأسعار',
+    badge: 'جديد', badgeText: 'الوكلاء الأذكياء يحجزون المواعيد الآن',
+    h1a: 'أدِر', h1b: 'عملك كله.', h1c: 'من شاشة واحدة.',
+    sub: 'المنشورات والمحادثات والتعليقات والإعلانات والوكلاء الأذكياء، يعملون كفريق واحد بينما تدير أنت عملك.',
+    note: 'باقة مجانية · بدون بطاقة',
+    side: ['اليوم', 'المحادثات', 'المحتوى', 'الإعلانات', 'الوكلاء'], dGreet: 'صباح الخير يا نورة.', dRev: 'إيرادات المحادثات · 7 أيام', dAi: 'محادثات ردّ عليها الذكاء الاصطناعي', dPosts: 'منشورات هذا الأسبوع', dRoas: 'العائد على الإعلان', dBook: 'الحجوزات',
+    fRoas: 'سناب شات · عود رمضان', fComments: 'تم الرد على 214 تعليقًا اليوم', fImg: 'صورة المنشور · 9:16', fTiktok: 'تيك توك · مجدول 7 م', fWa: 'واتساب · وكيل ذكي',
+    ticker: ['سارة حجزت طاولة · 02:14', 'عائد عود رمضان 4.8×', 'تم الرد على 214 تعليقًا', 'عميل جديد من تيك توك', '18 منشورًا مجدولًا', 'طلب بقيمة 3,420 ر.س عبر واتساب', 'أُخفي 12 تعليقًا مسيئًا'],
+    dayA: 'يومٌ مع', dayB: 'سماجايد.', daySub: 'أنت تدير المتجر، وسماجايد تدير القنوات. هذا يوم الثلاثاء.',
+    day: [
+      ['المحتوى', 'نُشرت ثلاثة منشورات على خمس قنوات.', 'جُدولت يوم الأحد في 12 دقيقة بمسودات من الذكاء الاصطناعي.'],
+      ['التعليقات', 'شكوى على تيك توك حصلت على رد هادئ خلال 40 ثانية.', 'وأُخفيت الردود المسيئة تحتها تلقائيًا.'],
+      ['الإعلانات', 'انتقلت الميزانية إلى الإعلان الذي يبيع فعلًا.', 'عائد سناب شات 4.8× مقابل 2.1× في تيك توك. وافقت بلمسة واحدة.'],
+      ['المحادثات', 'عميلة من واتساب أصبحت طلبًا بقيمة 420 ر.س.', 'أرسل الوكيل رابط الطلب، وصنّفها النظام «عميلة».'],
+      ['الوكيل الذكي', 'طاولة لأربعة أشخاص، حُجزت وأنت نائم.', 'تأكيد بالعربية، وأُضيف الحجز إلى تقويمك.'],
+    ],
+    orbitEyebrow: 'ذكاء واحد في كل مكان', orbitA: 'عقل واحد.', orbitB: 'خمس مهام.', orbitCenter: 'رسالة AI',
+    orbitSub: 'رصيد واحد من رسائل الذكاء الاصطناعي يكتب المنشورات، ويرد على المحادثات والتعليقات، ويلخص العملاء، ويقترح ميزانيات الإعلانات. بدون إضافات منفصلة.',
+    orbit: [['المحتوى', 'يكتب المنشورات'], ['المحادثات', 'يرد على العملاء'], ['التعليقات', 'يرد ويُخفي'], ['إدارة العملاء', 'يلخص العملاء'], ['الإعلانات', 'يقترح الميزانيات']],
+    pillarsTitle: 'أربع أدوات. حساب واحد.',
+    pillars: [
+      ['المحتوى', 'أنشئ مرة، وانشر في كل مكان.', 'أنشئ وجدول وانشر على كل قنواتك من مكان واحد.'],
+      ['المحادثات', 'كل محادثة. مكان واحد.', 'واتساب وماسنجر وتيك توك في صندوق واحد، مع متابعة كل عميل محتمل.'],
+      ['الإعلانات', 'أنفق بذكاء. وانمُ بوضوح.', 'أنشئ حملات سناب شات وتيك توك وراجعها وأطلقها، واعرف ما الذي ينجح.'],
+      ['الوكلاء الأذكياء', 'ردود في الثانية فجرًا.', 'وكلاء للمبيعات والحجوزات والدعم، مدرَّبون على معلومات نشاطك.'],
+    ],
+    connects: 'يتكامل مع',
+    langSub: 'يرد وكيلك بالعربية والإنجليزية والصينية، حسب لغة عميلك.',
+    ctaA: 'فريقك', ctaB: 'أصبح أكبر.', ctaSub: 'باقة مجانية دائمًا. جاهز خلال خمس دقائق.',
+    fTag: 'منصة تسويق وإدارة تساعد الشركات على تنظيم المحتوى والعملاء والحملات من مكان واحد.',
+    fProduct: 'المنتج', fCompany: 'الشركة', fContact: 'تواصل معنا', fPrivacy: 'سياسة الخصوصية', fTerms: 'شروط الاستخدام',
+    fAddr: 'أنس بن مالك، الرياض، المملكة العربية السعودية', fLegal: 'السجل التجاري 7034598024 · الرقم الضريبي 313059322400003', fCopy: '© 2026 سماجايد',
+  },
+  zh: {
+    nav: ['内容', '收件箱', '广告', 'AI 智能体', '价格'], login: '登录', start: '免费开始', demo: '预约演示', pricing: '查看价格',
+    badge: '新功能', badgeText: 'AI 智能体现在可以处理预约',
+    h1a: '营销全局，', h1b: '一屏', h1c: '尽在掌握。',
+    sub: '发帖、聊天、评论、广告和 AI 智能体协同工作，你只需专注经营。',
+    note: '永久免费套餐 · 无需信用卡',
+    side: ['今天', '收件箱', '内容', '广告', '智能体'], dGreet: '早上好，Noura。', dRev: '聊天带来的收入 · 7 天', dAi: 'AI 回复的聊天', dPosts: '本周帖子', dRoas: '广告回报率', dBook: '预约',
+    fRoas: 'SNAPCHAT · 斋月乌木', fComments: '今天已回复 214 条评论', fImg: '帖子图片 · 9:16', fTiktok: 'TikTok · 晚 7 点发布', fWa: 'WHATSAPP · AI 智能体',
+    ticker: ['Sara 预订了餐位 · 02:14', '斋月乌木 ROAS 4.8×', '已回复 214 条评论', '来自 TikTok 的新线索', '已排期 18 条帖子', 'WhatsApp 订单 3,420 SAR', '已隐藏 12 条恶意评论'],
+    dayA: '与 Smaguide', dayB: '共度一天。', daySub: '你经营店铺，Smaguide 经营渠道。这是周二。',
+    day: [
+      ['内容', '三条帖子已在五个渠道上线。', '周日用 AI 草稿 12 分钟就排好了。'],
+      ['评论', 'TikTok 上的一条投诉在 40 秒内得到了得体的回复。', '下面的恶意回复已被自动隐藏。'],
+      ['广告', '预算转向了真正在卖货的广告。', 'Snapchat 回报率 4.8×，TikTok 2.1×。你一键批准。'],
+      ['收件箱', '一位 WhatsApp 潜在客户下单 420 SAR。', '智能体发送了链接，CRM 将她标记为“客户”。'],
+      ['AI 智能体', '四人桌，在你睡觉时订好了。', '用阿拉伯语确认，并加入你的日历。'],
+    ],
+    orbitEyebrow: '一个 AI，无处不在', orbitA: '一个大脑，', orbitB: '五项工作。', orbitCenter: '条 AI 消息',
+    orbitSub: '同一个 AI 额度池用于撰写帖子、回复聊天和评论、总结客户并推荐广告预算。无需额外插件。',
+    orbit: [['内容', '撰写帖子'], ['收件箱', '回复聊天'], ['评论', '回复与隐藏'], ['CRM', '总结线索'], ['广告', '建议预算']],
+    pillarsTitle: '四个工具。一个账号。',
+    pillars: [
+      ['内容', '一次创作，处处发布。', '在一个地方为所有渠道创建、排期和发布内容。'],
+      ['收件箱', '每段对话，尽在一处。', 'WhatsApp、Messenger 和 TikTok 汇入同一收件箱，每条线索都有跟进。'],
+      ['广告', '花得更聪明，增长更清晰。', '创建、审核并投放 Snapchat 和 TikTok 广告，看清什么有效。'],
+      ['AI 智能体', '凌晨两点也有人回复。', '销售、预约和客服智能体，基于你的业务知识训练。'],
+    ],
+    connects: '支持平台',
+    langSub: '用客户的语言，与每一位客户交流。',
+    ctaA: '你的团队', ctaB: '更强大了。', ctaSub: '永久免费套餐。五分钟完成设置。',
+    fTag: '一个营销与管理平台，帮助企业在一个地方管理内容、客户和广告活动。',
+    fProduct: '产品', fCompany: '公司', fContact: '联系我们', fPrivacy: '隐私政策', fTerms: '使用条款',
+    fAddr: '沙特阿拉伯 利雅得 Anas Bin Malik', fLegal: '商业登记 7034598024 · 税号 313059322400003', fCopy: '© 2026 Smaguide',
+  },
+};
+const LANGS = [['en', 'EN'], ['ar', 'ع'], ['zh', '中']];
+
+class Component extends DCLogic {
+  static detectLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (DICT[q]) return q;
+      const s = localStorage.getItem('smaguide.lang');
+      if (DICT[s]) return s;
+      const n = (navigator.language || 'en').slice(0, 2);
+      if (DICT[n]) return n;
+    } catch (e) {}
+    return 'en';
+  }
+  state = { lang: Component.detectLang(), vw: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+
+  setLang(lang) {
+    this.setState({ lang, menuOpen: false });
+    try { localStorage.setItem('smaguide.lang', lang); const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); } catch (e) {}
+  }
+  syncDoc() { const d = document.documentElement; d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr'; document.title = this.state.lang === 'ar' ? 'سماجايد' : 'Smaguide'; }
+
+  componentDidMount() {
+    this.syncDoc();
+    this._onResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+    this._t = setTimeout(() => this.initMotion(), 400);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t); window.removeEventListener('resize', this._onResize);
+    (this._anims || []).forEach(a => a.cancel()); this._io && this._io.disconnect();
+    (this._iv || []).forEach(clearInterval); this._stage && this._stage.removeEventListener('pointermove', this._pm);
+  }
+  componentDidUpdate() { if (this._lastLang !== this.state.lang) { this._lastLang = this.state.lang; this.syncDoc(); } }
+
+  parseNum(s) { const m = s.match(/\d[\d,]*(\.\d+)?/); if (!m) return null; return { m: m[0], i: m.index, val: parseFloat(m[0].replace(/,/g, '')), dec: m[1] ? m[1].length - 1 : 0, comma: m[0].includes(',') }; }
+  fmtNum(p, v) { let s = v.toFixed(p.dec); if (p.comma) { const [a, b] = s.split('.'); s = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b ? '.' + b : ''); } return s; }
+  setNum(n, orig, p, v) { n.nodeValue = orig.slice(0, p.i) + this.fmtNum(p, v) + orig.slice(p.i + p.m.length); }
+  tweenNum(n, orig, dur) {
+    const p = this.parseNum(orig); if (!p) return; const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4); this.setNum(n, orig, p, p.val * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  initMotion() {
+    if (this._mInit) return; this._mInit = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const E = 'cubic-bezier(.16,1,.3,1)', A = this._anims = [], q = s => [...document.querySelectorAll(s)];
+    const has = (el, k) => (el.getAttribute('data-m') || '').split(' ').includes(k);
+    q('[data-stagger="children"]').forEach(p => [...p.children].forEach((c, i) => { c.setAttribute('data-m', ((c.getAttribute('data-m') || '') + ' rise').trim()); c.dataset.d = String(i * 90); }));
+    const KF = {
+      rise: [{ opacity: 0, translate: '0 56px', filter: 'blur(10px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0px)' }],
+      line: [{ translate: '0 105%' }, { translate: '0 0' }],
+      zoom: [{ opacity: 0, scale: .9 }, { opacity: 1, scale: 1 }],
+    };
+    const DUR = { rise: 1100, line: 1200, zoom: 1400 };
+    const pending = new Map(), add = (t, f) => { if (!pending.has(t)) pending.set(t, []); pending.get(t).push(f); };
+    q('[data-m]').forEach(el => {
+      const d = +(el.dataset.d || 0);
+      for (const k of Object.keys(KF)) if (has(el, k)) {
+        const a = el.animate(KF[k], { duration: DUR[k], delay: d, easing: E, fill: 'both' }); a.pause(); A.push(a);
+        add(k === 'line' ? el.parentElement : el, () => a.play());
+      }
+      if (has(el, 'draw')) { const L = el.getTotalLength(); el.style.strokeDasharray = L; const a = el.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2200, delay: d, easing: E, fill: 'both' }); a.pause(); A.push(a); add(el.closest('svg'), () => a.play()); }
+      if (has(el, 'count')) { const n = el.firstChild; if (n && n.nodeType === 3) { const orig = n.nodeValue, p = this.parseNum(orig); if (p) { this.setNum(n, orig, p, 0); add(el, () => setTimeout(() => this.tweenNum(n, orig, 1800), d)); } } }
+      if (has(el, 'float')) { const amp = +(el.dataset.amp || 10), dur = +(el.dataset.dur || 5000); A.push(el.animate([{ translate: '0 0' }, { translate: `0 -${amp}px` }, { translate: '0 0' }], { duration: dur, iterations: Infinity, easing: 'ease-in-out', delay: d })); }
+      if (has(el, 'pulse')) { const s = 1 + +(el.dataset.amp || .35); A.push(el.animate([{ scale: 1 }, { scale: s }, { scale: 1 }], { duration: 2200, iterations: Infinity, easing: 'ease-in-out' })); }
+      if (has(el, 'drift')) A.push(el.animate([{ translate: '0 0' }, { translate: '-260px 140px' }, { translate: '-60px -80px' }, { translate: '0 0' }], { duration: 22000, iterations: Infinity, easing: 'ease-in-out' }));
+      if (has(el, 'orbit')) A.push(el.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 60000, iterations: Infinity }));
+      if (has(el, 'counter')) { el.style.transformOrigin = '0 0'; A.push(el.animate([{ rotate: '0deg' }, { rotate: '-360deg' }], { duration: 60000, iterations: Infinity })); }
+      if (has(el, 'cycle')) {
+        const kids = [...el.children]; kids.forEach(k => k.style.transition = 'background .6s, color .6s'); let i = 0;
+        (this._iv = this._iv || []).push(setInterval(() => { i = (i + 1) % kids.length; kids.forEach((k, j) => { k.style.background = j === i ? '#061517' : 'rgba(6,21,23,.1)'; k.style.color = j === i ? '#7FE0C2' : '#061517'; }); }, 1800));
+      }
+    });
+    const io = this._io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); (pending.get(e.target) || []).forEach(f => f()); }), { threshold: 0.1 });
+    pending.forEach((_, t) => t && io.observe(t));
+    const stage = document.querySelector('[data-m~="stage"]');
+    if (stage && matchMedia('(pointer: fine)').matches) {
+      const tilts = q('[data-m~="tilt"]'), deps = q('[data-depth]');
+      deps.forEach(d => d.style.transition = 'margin 1.2s cubic-bezier(.16,1,.3,1)');
+      this._pm = e => {
+        const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, s = this.state.lang === 'ar' ? -1 : 1;
+        deps.forEach(d => { const k = +d.dataset.depth; d.style.marginLeft = x * k + 'px'; d.style.marginTop = y * k + 'px'; });
+        tilts.forEach(t => t.style.transform = `perspective(2200px) rotateY(${s * -18 + x * 10}deg) rotateX(${8 - y * 8}deg)`);
+      };
+      stage.addEventListener('pointermove', this._pm); this._stage = stage;
+    }
+  }
+
+  renderVals() {
+    const { lang, vw, menuOpen } = this.state;
+    const t = DICT[lang], rtl = lang === 'ar', wide = vw >= 960;
+    const pad = Math.min(64, Math.max(20, vw * 0.05));
+    const colW = vw >= 1100 ? (Math.min(vw, 1488) - 2 * pad - 40) / 2 : vw - 2 * pad;
+    const vizScale = Math.min(1, colW / 640);
+    const hrefs = ['#content', '#inbox', '#ads', '#agents', '#pricing'];
+    const ticker = React.createElement('div', { style: { display: 'flex', gap: 56, whiteSpace: 'nowrap', animation: 'smgTick 40s linear infinite', paddingLeft: 64, fontSize: 14, fontWeight: 500, color: '#A9BDBB' } },
+      [...t.ticker, ...t.ticker].map((s, i) => React.createElement('span', { key: lang + i, dir: 'auto', style: { display: 'flex', gap: 10, alignItems: 'center' } }, React.createElement('span', { style: { width: 6, height: 6, borderRadius: 3, background: '#7FE0C2', flex: 'none' } }), s)));
+    const dayStyle = [['#fff', '#0B1F21', '#F6F3EC'], ['#E8D9C3', '#0B1F21', 'rgba(255,255,255,.55)'], ['#17494D', '#fff', 'rgba(255,255,255,.1)'], ['#7FE0C2', '#061517', 'rgba(6,21,23,.08)'], ['#061517', '#fff', 'rgba(255,255,255,.08)']];
+    const times = ['07:00', '11:20', '14:00', '19:45', '02:14'];
+    const pos = [['50%', '6%'], ['94%', '34%'], ['80%', '90%'], ['20%', '90%'], ['6%', '34%']];
+    const pColors = ['#C9A27A', '#17494D', '#E8C547', '#7FE0C2'];
+    return {
+      t: { ...t, side: t.side.map((label, i) => ({ label, bg: i === 0 ? 'rgba(127,224,194,.12)' : 'transparent', fg: i === 0 ? '#fff' : '#8FA9A6' })) },
+      lang, dir: rtl ? 'rtl' : 'ltr', wide, narrow: !wide, menuOpen: menuOpen && !wide,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      nav: t.nav.map((label, i) => ({ label, href: hrefs[i] })),
+      langs: LANGS.map(([id, label]) => ({ label, on: id === lang, select: () => this.setLang(id), bg: id === lang ? '#fff' : 'transparent', fg: id === lang ? '#061517' : '#A9BDBB' })),
+      vizScale: String(vizScale), vizH: Math.round(640 * vizScale) + 'px', vizOrigin: rtl ? 'top right' : 'top left',
+      tiltBase: `perspective(2200px) rotateY(${rtl ? 18 : -18}deg) rotateX(8deg)`, tiltOrigin: rtl ? 'right center' : 'left center',
+      ticker,
+      dayStory: t.day.map(([tool, title, detail], i) => ({ time: times[i], tool, title, detail, bg: dayStyle[i][0], fg: dayStyle[i][1], chipBg: dayStyle[i][2] })),
+      orbit: t.orbit.map(([name, use], i) => ({ name, use, x: pos[i][0], y: pos[i][1] })),
+      pillars: t.pillars.map(([tool, title, desc], i) => ({ id: hrefs[i].slice(1), tool, title, desc, color: pColors[i] })),
+    };
+  }
+}
+</script>
+</body>
+</html>
